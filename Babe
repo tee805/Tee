@@ -1,0 +1,81 @@
+import { useState } from "react"; import { motion } from "framer-motion"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button";
+
+export default function ValentineAskWebsite() { const [accepted, setAccepted] = useState(false);
+
+return ( <div className="min-h-screen bg-pink-50 flex items-center justify-center p-4"> <Card className="max-w-xl w-full rounded-2xl shadow-xl"> <CardContent className="p-8 text-center space-y-6"> {!accepted ? ( <> <motion.h1 initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="text-3xl font-bold" > Happy Birthday Ridwan 🎂❤️ </motion.h1>
+
+<p className="text-base">
+            Ridwan, today isn’t just about celebrating the amazing man you
+            are — it’s about celebrating *us*. From the memories we’ve
+            created to the beautiful life we share with our little Eziah,
+            you’ve given me so many reasons to smile. You’re not only an
+            incredible father, but someone who still makes my heart skip a
+            beat in the sweetest way.
+          </p>
+
+          <p className="text-base">
+            Through every laugh, every challenge, and every moment in
+            between… my favourite place is still right next to you.
+          </p>
+
+          <motion.h2
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.3 }}
+            className="text-2xl font-semibold"
+          >
+            So birthday boy… will you be my Valentine? 🌹✨
+          </motion.h2>
+
+          <div className="grid grid-cols-3 gap-3 pt-4">
+            <img
+              src="/memory1.jpg"
+              alt="Memory 1"
+              className="rounded-xl object-cover w-full h-24"
+            />
+            <img
+              src="/memory2.jpg"
+              alt="Memory 2"
+              className="rounded-xl object-cover w-full h-24"
+            />
+            <img
+              src="/memory3.jpg"
+              alt="Memory 3"
+              className="rounded-xl object-cover w-full h-24"
+            />
+          </div>
+
+          <div className="flex gap-4 justify-center pt-4">
+            <Button
+              className="rounded-2xl px-6"
+              onClick={() => setAccepted(true)}
+            >
+              Yes ❤️
+            </Button>
+            <Button
+              variant="outline"
+              className="rounded-2xl px-6"
+            >
+              I need a kiss first 😌
+            </Button>
+          </div>
+        </>
+      ) : (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="space-y-4"
+        >
+          <h2 className="text-3xl font-bold">You said YES 😍🎉</h2>
+          <p>
+            Thank you for choosing us, for loving Eziah, and for making my
+            world brighter every day. This Valentine’s — and your birthday
+            — is just the beginning of more beautiful memories together.
+          </p>
+        </motion.div>
+      )}
+    </CardContent>
+  </Card>
+</div>
+
+); }
